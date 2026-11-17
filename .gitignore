@@ -1,0 +1,12 @@
+.env
+.vscode
+
+*.pyc
+#.DS_Store # For mac users
+__pycache__/
+
+venv/
+
+.streamlit/
+
+dist/

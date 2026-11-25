@@ -38,7 +38,7 @@ def get_face_embeddings(image_np):
 
 def get_trained_model():
     X = []
-    Y = []
+    y = []
 
     student_db = get_all_students()
 
@@ -49,7 +49,7 @@ def get_trained_model():
         embedding = student.get("face_embedding")
         if embedding:
             X.append(np.array(embedding))
-            Y.append(student.get("student_id"))
+            y.append(student.get("student_id"))
 
     if len(X) == 0:
         return 0
@@ -57,7 +57,7 @@ def get_trained_model():
     clf = SVC(kernel="linear",probability=True, class_weight="balanced")
 
     try:
-        clf.fit(X,Y)
+        clf.fit(X,y)
     except ValueError:
         pass
 
@@ -68,7 +68,7 @@ def train_classifier():
     model_data = get_trained_model()
     return bool (model_data)
 
-def predict_attence(class_image_np):
+def predict_attendance(class_image_np):
     encodings = get_face_embeddings(class_image_np)
 
     detected_student = {}
@@ -81,7 +81,7 @@ def predict_attence(class_image_np):
 
     clf = model_data['clf']
     X_train = model_data['X']
-    y_train = model_data['y']
+    y_train = model_data['Y']
 
     all_students = sorted(list(set(y_train)))
 
@@ -94,8 +94,8 @@ def predict_attence(class_image_np):
         student_embedding = X_train[y_train.index(predicted_id)]
 
         best_match_score = np.linalg.norm(student_embedding-encoding)
-        resemblance_threshold = 0.6
+        resemblance_threshold = 0.6 
 
         if best_match_score <= resemblance_threshold:
             detected_student[predicted_id] = True
-    return detected_student,all_students,len(encoding)
+    return detected_student,all_students,len(encodings)

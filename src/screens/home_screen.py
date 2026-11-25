@@ -15,17 +15,18 @@ def home_screen():
 
     with col1:
         st.header("I am Student")
-        st.image("https://i.ibb.co/GfNCmY0R/Cheerful-Student-Portal-Welcome.png", width=145)
-        if st.button("Student Portal",type="primary",icon=":material/arrow_outward:",icon_position="right"):
+        st.image("https://i.ibb.co/VpSqJQS4/Cheerful-Student-with-Thumbs-Up.png", width=400)
+        if st.button("Student Portal",width="stretch", type="primary",icon=":material/arrow_outward:",icon_position="right"):
             st.session_state["login_type"] = "student"
             st.rerun()
         
 
     with col2:
         st.header("I am Teacher")
-        st.image("https://i.ibb.co/chSFH8v1/Friendly-3-D-Teacher-Portal-Illustration.png", width=145)
-        if st.button("Teacher Portal",type="primary",icon=":material/arrow_outward:",icon_position="right"):
+        st.image("https://i.ibb.co/xqwm2VWv/Welcoming-Teacher-with-Tablet.png", width=400)
+        if st.button("Teacher Portal",width="stretch", type="primary",icon=":material/arrow_outward:",icon_position="right"):
             st.session_state["login_type"] = 'teacher'
             st.rerun()
 
     footer_home()
+    

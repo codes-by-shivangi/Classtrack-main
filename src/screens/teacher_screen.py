@@ -31,7 +31,7 @@ def teacher_screen():
 
 def teacher_dashboard():
     teacher_data = st.session_state.teacher_data
-    c1,c2 = st.columns(2,vertical_alignment="center",gap="xxlarge")
+    c1,c2 = st.columns(2,vertical_alignment="center",gap="xlarge")
     with c1:
         header_dashboard()
     with c2:
@@ -57,13 +57,13 @@ def teacher_dashboard():
 
     with tab2:
         type2 = "primary" if st.session_state.current_teacher_tab == "manage_subjects" else "tertiary"
-        if st.button('Manage Subjects',type=type3,width="stretch",icon=':material/ar_on_you:'):
-            st.session_state.current_teacher_tab = 'Manage Subjects'
+        if st.button('Manage Subjects',type=type2,width="stretch",icon=':material/ar_on_you:'):
+            st.session_state.current_teacher_tab = 'manage_subjects'
             st.rerun()
 
     with tab3:
         type3 = "primary" if st.session_state.current_teacher_tab == "attendance_records" else "tertiary"
-        if st.button('Attendance Records',type=type2,width="stretch",icon=':material/ar_on_you:'):
+        if st.button('Attendance Records',type=type3,width="stretch",icon=':material/ar_on_you:'):
             st.session_state.current_teacher_tab = 'attendance_records'
             st.rerun()
 
@@ -233,7 +233,7 @@ def teacher_tab_attendance_records():
     df = pd.DataFrame(data) 
 
     summary = (
-        df.groupby(['ts_group','Time','Subject','Subject_code'])
+        df.groupby(['ts_group','Time','Subject','Subject Code'])
         .agg(
             Present_Count = ('is_present','sum'),
             Total_Count = ('is_present','count')

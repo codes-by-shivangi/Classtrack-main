@@ -7,7 +7,8 @@ from src.components.dialog_auto_enroll import auto_enroll_dialog
 
 def main():
     st.set_page_config(
-        page_title='Class Track - Making Attendance faster using AI'
+        page_title='Class Track - Making Attendance faster using AI',
+        page_icon="https://i.ibb.co/TMsWTmz0/Classtrack-Education-Badge-Logo.png"
     )
     if "login_type" not in st.session_state:
         st.session_state["login_type"] = None

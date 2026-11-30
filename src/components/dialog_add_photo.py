@@ -16,7 +16,7 @@ def add_photos_dialog():
     t1, t2 = st.columns(2)
 
     with t1:
-        type_camera = 'primary' if st.session_state.phot_tab == 'camera' else 'tertiary'
+        type_camera = 'primary' if st.session_state.photo_tab == 'camera' else 'tertiary'
         if st.button('Camera',type=type_camera,width='stretch'):
             st.session_state.photo_tab = 'camera'
 

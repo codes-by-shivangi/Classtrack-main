@@ -42,12 +42,18 @@ def style_base_layout():
 
         /* Hide Top Bar of streamlit */
 
-            #MainMenu, footer, header {
+            #MainMenu, footer {
                 visibility: hidden;
             }
 
+            header[data-testid="stHeader"] {
+                display: none !important;
+            }
+
             .block-container {
-                padding-top:1.5rem !important;
+                padding-top: 0rem !important;
+                padding-bottom: 0rem !important;
+                margin-top: 0rem !important;
             }
 
             h1 {
@@ -103,3 +109,13 @@ def style_base_layout():
             button:hover{
                 transform : scale(1.05)}
         </style>""",unsafe_allow_html=True)
+
+def style_student_faceid():
+
+    st.markdown("""
+        <style>
+            .stMainBlockContainer {
+                padding-top: 0rem !important;
+            }
+        </style>
+    """, unsafe_allow_html=True)

@@ -1,5 +1,5 @@
 import streamlit as st
-from src.UI.base_layout import style_background_dashboard,style_base_layout
+from src.UI.base_layout import style_background_dashboard,style_base_layout,style_student_faceid
 from src.components.header import header_dashboard
 from src.components.footer import footer_dashboard
 from PIL import Image
@@ -16,7 +16,7 @@ from src.components.subject_card import subject_card
 def student_dashboard():
     student_data = st.session_state.student_data
     student_id = student_data['student_id']
-    c1, c2 = st.columns(2, vertical_alignment='center', gap='xxlarge')
+    c1, c2 = st.columns(2, vertical_alignment='center', gap='xlarge')
     with c1:
         header_dashboard()
     with c2:
@@ -63,7 +63,7 @@ def student_dashboard():
 
         stats = stats_map.get(sid,{"total":0, "attended":0})
         def unenroll_button():
-            if st.button("Unenroll from this course", type='tertiary',width='stretch',icon=':material/deleted_forever:'):
+            if st.button("Unenroll from this course", type='tertiary',width='stretch',icon=':material/delete_forever:'):
                 unenroll_student_to_subject(student_id, sid)
                 st.toast(f'Unenrolled from {sub['name']} successfully!')
                 st.rerun()
@@ -91,6 +91,7 @@ def student_screen():
 
     style_base_layout()
     style_background_dashboard()
+    style_student_faceid()
 
 
 
@@ -98,20 +99,17 @@ def student_screen():
         student_dashboard()
         return 
        
-    c1,c2 = st.columns(2,vertical_alignment="center",gap="xxlarge")
+    c1,c2 = st.columns(2,vertical_alignment="center",gap="xlarge")
     with c1:
         header_dashboard()
     with c2:
         if st.button("Go back to Home",type="secondary",key = "loginbackbtn",shortcut="control+backspace"):
             st.session_state["login_type"] = None
             st.rerun()
-            
     st.header("Login using FaceID",text_alignment="center")
-    st.space()
-    st.space()
 
     show_registration = False
-    photo_source =  st.camera_input("Position your face in the center")
+    photo_source =  st.camera_input("Position your face in the center",width=700)
 
 
     if photo_source:

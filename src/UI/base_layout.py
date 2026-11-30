@@ -12,6 +12,7 @@ def style_background_home():
             .stApp div[data-testid="stColumn"]{
                 background-color:#E0E3FF !important;
                 padding: 2.5rem !important;
+                min-height: 450px !important;
                 border-radius: 5rem !important;
                 }
         
@@ -41,13 +42,13 @@ def style_base_layout():
 
         /* Hide Top Bar of streamlit */
 
-            # #MainMenu, footer, header {
-            #     visibility: hidden;
-            # }
+            #MainMenu, footer, header {
+                visibility: hidden;
+            }
 
-            # .block-container {
-            #     padding-top:1.5rem !important;
-            # }
+            .block-container {
+                padding-top:1.5rem !important;
+            }
 
             h1 {
                 font-family: 'Space Grotesk', sans-serif !important;
@@ -73,6 +74,7 @@ def style_base_layout():
                 border-radius : 1.5rem !important;
                 background-color: #5865F2 !important;
                 color: white !important;
+                font-size: 30px !important;
                 padding: 10px 20px !important;
                 border: none !important;
                 transition: transform0.25s ease-in-out !important;
@@ -82,6 +84,7 @@ def style_base_layout():
                 border-radius : 1.5rem !important;
                 background-color: #EB459E !important;
                 color: white !important;
+                font-size: 30px !important;
                 padding: 10px 20px !important;
                 border: none !important;
                 transition: transform0.25s ease-in-out !important;
@@ -91,6 +94,7 @@ def style_base_layout():
                 border-radius : 1.5rem !important;
                 background-color: black !important;
                 color: white !important;
+                font-size: 30px !important;
                 padding: 10px 20px !important;
                 border: none !important;
                 transition: transform0.25s ease-in-out !important;

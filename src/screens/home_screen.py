@@ -15,7 +15,7 @@ def home_screen():
 
     with col1:
         st.header("I am Student")
-        st.image("https://i.ibb.co/VpSqJQS4/Cheerful-Student-with-Thumbs-Up.png", width=400)
+        st.image("https://i.ibb.co/gbpKPc6G/Class-Track-Student-1254x1254.png", width=300)
         if st.button("Student Portal",width="stretch", type="primary",icon=":material/arrow_outward:",icon_position="right"):
             st.session_state["login_type"] = "student"
             st.rerun()
@@ -23,7 +23,7 @@ def home_screen():
 
     with col2:
         st.header("I am Teacher")
-        st.image("https://i.ibb.co/xqwm2VWv/Welcoming-Teacher-with-Tablet.png", width=400)
+        st.image("https://i.ibb.co/4n9t3bcF/Class-Track-Teacher-1254x1254.png", width=300)
         if st.button("Teacher Portal",width="stretch", type="primary",icon=":material/arrow_outward:",icon_position="right"):
             st.session_state["login_type"] = 'teacher'
             st.rerun()

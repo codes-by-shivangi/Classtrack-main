@@ -1,15 +1,13 @@
 import streamlit as st
 
 def header_home():
-     logo_url = "https://i.ibb.co/vxW33Prs/classtrack-logo.png"
+     logo_url = "https://i.ibb.co/TMsWTmz0/Classtrack-Education-Badge-Logo.png" 
 
      st.markdown(f"""
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;width:100%; margin-bottom: 30px; margin-top:30px">
-            <img src="{logo_url}" style="height:150px;"/>
-            <h1 style="text-align:center; color:#E0E3FF">CLASS<br/> TRACK</h1>
+        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top:20px; margin-bottom:35px">
+            <img src="{logo_url}" style="width:150px;height:150px;object-fit:contain;border-radius:25px;"/>            
         </div>
-
-        """,unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
 def header_dashboard():
      logo_url = "https://i.ibb.co/vxW33Prs/classtrack-logo.png"

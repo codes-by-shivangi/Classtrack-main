@@ -25,5 +25,7 @@ def enroll_dialog():
                     st.success('Successfully enrolled!')
                     time.sleep(1)
                     st.rerun()
+            else:
+                st.error('Subject code not found! Please check the code and try again.')
         else:
             st.warning('Please enter a subject code')              

@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 from src.database.config import supabase
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from src.components.dialog_voice_attendance import voice_attendance_dialog
 def teacher_screen():
 
@@ -147,7 +148,7 @@ def teacher_tab_take_attendance():
 
                     results, attendance_to_log = [], []
 
-                    current_timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+                    current_timestamp = datetime.now(ZoneInfo("Asia/Kolkata")).isoformat()
 
 
                     for node in enrolled_students:
@@ -224,7 +225,7 @@ def teacher_tab_attendance_records():
 
         data.append({
             "ts_group" : ts.split(".")[0] if ts else None,
-            "Time" : datetime.fromisoformat(ts).strftime("%Y-%m-%d %I:%M %p") if ts else "N'A",
+            "Time": datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d %I:%M %p") if ts else "N'A",
             "Subject" : r['subjects']['name'],
             "Subject Code" : r["subjects"]['subject_code'],
             "is_present": bool(r.get('is_present',False))

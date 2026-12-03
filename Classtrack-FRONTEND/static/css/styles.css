@@ -429,27 +429,31 @@ h4{
     font-weight: 500;
 }
 
+/* TEACHER'S JOURNEY */
 .teacher-flow {
-    padding: 120px 80px;
+    padding: 100px 60px;
 }
 
-.flow-container{
-    max-width: 1200px;
-    margin:0 auto;
+.flow-container {
+    max-width: 1250px;
+    width: 100%;
+    margin: 0 auto;
 }
 
-.flow-step{
+.flow-step {
     display: flex;
     align-items: center;
-    gap: 80px;
+    justify-content: space-between;
+    gap: 70px;
     margin-bottom: 120px;
 }
 
-.flow-content{
-    flex: 1;
+.flow-content {
+    flex: 0 0 38%;
+    min-width: 0;
 }
 
-.step-badge{
+.step-badge {
     color: var(--primary);
     font-weight: 800;
     letter-spacing: 2px;
@@ -459,7 +463,7 @@ h4{
     text-transform: uppercase;
 }
 
-.flow-content h3{
+.flow-content h3 {
     font-size: 3.2rem;
     margin-bottom: 24px;
 }
@@ -470,10 +474,18 @@ h4{
     margin-bottom: 30px;
 }
 
-.flow-image{
-    flex:1.4;
-    border-radius: 40px;
+.flow-image {
+    flex: 0 0 56%;
+    min-width: 0;
+    border-radius: 30px;
     background-color: white;
     border: 1px solid #e5e7eb;
     overflow: hidden;
+}
+
+.flow-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
 }

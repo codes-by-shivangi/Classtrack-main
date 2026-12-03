@@ -4,6 +4,8 @@
         <title>Classtrack | AI powered Attendance System</title>
         <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css')}}">
         <link rel="icon" type="image/png" href="{{url_for('static',filename='img/logo.png')}}">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     </head>
 
     <body>
@@ -90,9 +92,9 @@
 
     </section>
 
-    <section id="Journey" class="teacher-flow">
+    <section id="journey" class="teacher-flow">
         <div class="flow-container">
-            <div class="section-tag" style="text-align:center; margin-bottom:px; display: block">--Workflow--</div>
+            <div class="section-tag" style="text-align:center; margin-bottom:12px; display: block">--Workflow--</div>
             <h2 style="text-align: center;font-size:3.5rem; margin-bottom: 80px;">The Teacher's Journey</h2>
 
             <div class="flow-step">
@@ -104,7 +106,7 @@
                     </p>
                 </div>
                 <div class="flow-image">
-                    <img src="{{url_for('static',filename='img/demo/Teacher-login.png')}}" alt="flow image">
+                    <img src="{{url_for('static',filename='img/demo/Secure-Login.png')}}" alt="flow image">
                 </div>
             </div>
 
@@ -156,7 +158,7 @@
                     </p>
                 </div>
                 <div class="flow-image">
-                    <img src="{{url_for('static',filename='img/demo/Teacher-login.png')}}" alt="flow image">
+                    <img src="{{url_for('static',filename='img/demo/Voice-ID-Attendance.png')}}" alt="flow image">
                 </div>
             </div>
 
@@ -169,7 +171,7 @@
                     </p>
                 </div>
                 <div class="flow-image">
-                    <img src="{{url_for('static',filename='img/demo/Teacher-login.png')}}" alt="flow image">
+                    <img src="{{url_for('static',filename='img/demo/Actionable-Records.png')}}" alt="flow image">
                 </div>
             </div>
         </div>
@@ -224,6 +226,53 @@
             </div>
         </div>
     </section>
+
+    <section id="student-journey" class="teacher-flow">
+        <div class="flow-container">
+            <div class="section-tag" style="text-align:center; margin-bottom:12px; display: block">--Workflow--</div>
+            <h2 style="text-align: center;font-size:3.5rem; margin-bottom: 80px;">The Student's Journey</h2>
+
+            <div class="flow-step">
+                <div class="flow-content">
+                    <div class="step-badge">PHASE 01</div>
+                    <h3>Biometric Registration</h3>
+                    <p>
+                        Students register their FaceID and VoiceID once.Our AI securely stores these biometrics for all future class sessions.
+                    </p>
+                </div>
+                <div class="flow-image">
+                    <img src="{{url_for('static',filename='img/demo/Biometric-Registration.png')}}" alt="flow image">
+                </div>
+            </div>
+
+             <div class="flow-step">
+                <div class="flow-content">
+                    <div class="step-badge">PHASE 02</div>
+                    <h3>Instant Enrollment</h3>
+                    <p>
+                        Students join courses in seconds using unique QR codes or course links provided by their teachers.No tedious sign-up forms.
+                    </p>
+                </div>
+                <div class="flow-image">
+                    <img src="{{url_for('static',filename='img/demo/Instant-Enrollment.png')}}" alt="flow image">
+                </div>
+            </div>
+
+             <div class="flow-step">
+                <div class="flow-content">
+                    <div class="step-badge">PHASE 03</div>
+                    <h3>Personal Dashboard</h3>
+                    <p>
+                        A unified view for students to track their attendance across all subjects and receive real-time updates.
+                    </p>
+                </div>
+                <div class="flow-image">
+                    <img src="{{url_for('static',filename='img/demo/Personal-Dashboard.png')}}" alt="flow image">
+                </div>
+            </div>
+        </div>
+    </section>
+
 
 
     <section class="purple-section">
@@ -313,7 +362,7 @@
         </div>
 
         <div class="footer-bottom">
-            <p>&copy; 2026 ClassTrack. Built for smarter, more connected classrooms.</p>
+            <p>&copy; 2026 ClassTrack . Built for smarter, more connected classrooms.</p>
         </div>
     </footer>
 

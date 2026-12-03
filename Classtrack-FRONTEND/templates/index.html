@@ -59,11 +59,93 @@
             </div>
         </header>
 
+    <section id="features" class="features">
+        <h2>Innovative Features</h2>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="f-icon-box">📸</div>
+                <h3>Face Analysis</h3>
+                <p>
+                    Advanced neural networks recognize every students face from a single class photo,making attendance instant and accurate.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="f-icon-box">🎙️</div>
+                <h3>Sequential Voice ID</h3>
+                <p>
+                    Students say "Present" one-by-one, and our audio AI matches their voice biometrics against stored embeddings in real-time.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="f-icon-box">📱</div>
+                <h3>QR-Driven Roster</h3>
+                <p>
+                    Course codes generate unique QR codes for instant student enrollment.No more manual entry or data management headaches.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <section id="tech" class="tech-stack">
+        <div class="section-tag">-- Our Backend --</div>
+        <h2> Advanced Tech Stack</h2>
+
+
+        <div class="tech-grid">
+
+            <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">⚡</div>
+                    <h4>Streamlit & Flask</h4>
+                    <p>Reactive frontend architecture paired with a robust Flask landing layer.</p>
+                    <span class="tech-tag">Platform</span>
+                </div>
+                
+            </div>
+
+             <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">👁️</div>
+                    <h4>Face Registration</h4>
+                    <p>Leveraging FaceRecognition and Dlib for high-fidelity facial biometrics.</p>
+                    <span class="tech-tag">Vision AI</span>
+                </div>
+                
+            </div>
+
+             <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">🎙️</div>
+                    <h4>Voice Embeddings</h4>
+                    <p>Utilizing Resemblyzer and Librosa for unique student voice signatures.</p>
+                    <span class="tech-tag">Audio AI</span>
+                </div>
+                
+            </div>
+
+             <div class="tech-item">
+                <div class="tech-card">
+                    <div class="t-icon">☁️</div>
+                    <h4>Supabase Cloud</h4>
+                    <p>Real-time PostgreSQL infrastructure with secure auth and sync.</p>
+                    <span class="tech-tag">Storage</span>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+
 
 
     <section class="purple-section">
         <h2>Ready to upgrade your classroom?</h2>
-        <p>Join thousands of educators who have simplified their day with Classtrack.The smartest AI powered attendance system is just one click away. </p>
+        <p>Join thousands of educators who have simplified their day with Classtrack.The smartest AI powered attendance system is just one click away.</p>
 
         <a href="" class="btn-white">Start AI Attendance Now</a>
 
@@ -74,8 +156,8 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <div class="logo">
-                    <img src="{{url_for('static',filename='img/logo.png')}}" style="height:32px" alt="Classtrack Logo">
-                    <div class="logo-text">Classtrack</div>"
+                    <img src="{{url_for('static',filename='img/logo.png')}}"alt="Classtrack Logo">
+                    <div class="logo-text">Classtrack</div>
                 </div>
 
                 <p>
@@ -99,7 +181,7 @@
                     </li>
 
                     <li>
-                        <a href="#student-journey">Student Portal></a>
+                        <a href="#student-journey">Student Portal</a>
                     </li>
                 </ul>
             </div>

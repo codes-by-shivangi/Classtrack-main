@@ -22,6 +22,7 @@ def get_voice_embedding(audio_bytes):
         st.error('Voice Recognition Error')
         return None
 
+
 def identify_speaker(new_embedding, candidates_dict, threshold=0.65):
     if new_embedding is None or not candidates_dict:
         return None, 0.0
@@ -30,43 +31,59 @@ def identify_speaker(new_embedding, candidates_dict, threshold=0.65):
     best_score = -1.0
 
     for student_id, stored_embedding in candidates_dict.items():
-        if stored_embedding:
-            similarity = np.dot(new_embedding, stored_embedding)
-            if similarity>best_score:
+        if stored_embedding is not None:
+            similarity = np.dot(
+                np.asarray(new_embedding),
+                np.asarray(stored_embedding)
+            )
+
+            if similarity > best_score:
                 best_score = similarity
                 best_student_id = student_id
 
     if best_score >= threshold:
-        return best_student_id, best_score
+        return best_student_id, float(best_score)
 
-    return None
+    return None, float(best_score)
 
 
 def process_bulk_audio(audio_bytes, candidates_dict, threshold=0.65):
-     try:
+    try:
         encoder = load_voice_encoder()
 
-        audio, sr = librosa.load(io.BytesIO(audio_bytes), sr=16000)
-        segments = librosa.effects.split(audio, top_db=30)
+        audio, sr = librosa.load(
+            io.BytesIO(audio_bytes),
+            sr=16000
+        )
 
+        segments = librosa.effects.split(audio, top_db=30)
 
         identified_results = {}
 
-        for start,end in segments:
+        for start, end in segments:
 
-            if (end-start) < sr * 0.5:
+            if (end - start) < sr * 0.5:
                 continue
-            segment_audio = audio[start : end]
+
+            segment_audio = audio[start:end]
             wav = preprocess_wav(segment_audio)
             embedding = encoder.embed_utterance(wav)
 
-            student_id, score = identified_results(embedding, candidates_dict, threshold)
+            student_id, score = identify_speaker(
+                embedding,
+                candidates_dict,
+                threshold
+            )
 
             if student_id:
-                if student_id not in identified_results or score > identified_results[student_id]:
+                if (
+                    student_id not in identified_results
+                    or score > identified_results[student_id]
+                ):
                     identified_results[student_id] = score
 
         return identified_results
-     except Exception as e:
-         st.error('Bulk process error')
-         return{}            
+
+    except Exception as e:
+        st.error(f"Bulk process error: {e}")
+        return {}
